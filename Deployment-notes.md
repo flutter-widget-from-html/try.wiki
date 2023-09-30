@@ -18,10 +18,12 @@ Most of the configuration has been prepared in [#5](https://github.com/flutter-w
 2. Create a new service, connect to this repo
     - Immediately after creation, the service will fail to deploy -- this is expected
 3. Update settings
+    - Set name `api-stable`
     - Change `Root Directory` to `/pkgs/dart_services`
     - Add variables `PK_GITHUB_OAUTH_CLIENT_ID` and `PK_GITHUB_OAUTH_CLIENT_SECRET`
     - Add variable `K_GITHUB_OAUTH_AUTH_RETURN_URL=https://stable.api.fwfh.dev/github_oauth_authorized`
     - Add variable `K_GITHUB_OAUTH_RETURN_TO_APP_URL=https://try.fwfh.dev`
+    - Add variable `PORT=80`
     - Add variable `REDIS_URL=redis://redis.railway.internal:6379`
     - Re-deploy
 
@@ -54,3 +56,17 @@ Then import into GCP.
 ```bash
 gcloud builds triggers import --source=frontend.yml
 ```
+
+## Railway
+
+Setting up a frontend in Railway makes it easier to preview PR.
+
+Most of the configuration has been prepared in [#8](https://github.com/flutter-widget-from-html/try/pull/8/) but manual steps are still required in Railway's Dashboard:
+
+1. Create a new service, connect to this repo
+1. Update settings
+    - Set name `frontend`
+    - Change `Root Directory` to `/pkgs/dart_pad`
+    - Add variables `API_STABLE_PORT=${{api-stable.PORT}}`
+    - Add variable `PORT=80`
+    - Re-deploy
