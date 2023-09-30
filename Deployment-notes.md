@@ -11,7 +11,6 @@ Most of the configuration has been prepared in [#5](https://github.com/flutter-w
     - Immediately after creation, the service will fail to deploy -- this is expected
 3. Update settings
     - Change `Root Directory` to `/pkgs/dart_services`
-    - Add variables `PK_GITHUB_OAUTH_CLIENT_ID` and `PK_GITHUB_OAUTH_CLIENT_SECRET`
     - Add variable `REDIS_URL=redis://redis.railway.internal:6379`
     - Re-deploy
 
