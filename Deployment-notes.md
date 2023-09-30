@@ -1,4 +1,12 @@
-## Backend
+# Backend
+
+## GitHub App
+
+1. Create a new OAuth app at https://github.com/settings/applications/new
+    - Enter `https://stable.api.fwfh.dev/github_oauth_authorized` as the callback URL
+2. The current client id is [92386fbfa544eb747553](https://github.com/settings/applications/2336623)
+
+## Railway
 
 This repo uses https://railway.app to build and deploy https://stable.api.fwfh.dev.
 
@@ -11,10 +19,15 @@ Most of the configuration has been prepared in [#5](https://github.com/flutter-w
     - Immediately after creation, the service will fail to deploy -- this is expected
 3. Update settings
     - Change `Root Directory` to `/pkgs/dart_services`
+    - Add variables `PK_GITHUB_OAUTH_CLIENT_ID` and `PK_GITHUB_OAUTH_CLIENT_SECRET`
+    - Add variable `K_GITHUB_OAUTH_AUTH_RETURN_URL=https://stable.api.fwfh.dev/github_oauth_authorized`
+    - Add variable `K_GITHUB_OAUTH_RETURN_TO_APP_URL=https://try.fwfh.dev`
     - Add variable `REDIS_URL=redis://redis.railway.internal:6379`
     - Re-deploy
 
-## Frontend
+# Frontend
+
+## Firebase Hosting
 
 This repo uses Cloud Build to build `pkgs/dart_pad` and publish to https://try.fwfh.dev via Firebase Hosting.
 
