@@ -12,9 +12,7 @@ This repo uses https://railway.app to build and deploy https://stable.api.fwfh.d
 
 Most of the configuration has been prepared in [#5](https://github.com/flutter-widget-from-html/try/pull/5/) but manual steps are still required in Railway's Dashboard:
 
-1. Create a Redis service
-    - Use Docker Image `redis:alpine`
-    - Attach a volume to `/data` for data persistence
+1. ~~Create a Redis service~~ no longer needed since [#10](https://github.com/flutter-widget-from-html/try/pull/10)
 2. Create a new service, connect to this repo
     - Immediately after creation, the service will fail to deploy -- this is expected
 3. Update settings
@@ -24,7 +22,6 @@ Most of the configuration has been prepared in [#5](https://github.com/flutter-w
     - Add variable `K_GITHUB_OAUTH_AUTH_RETURN_URL=https://stable.api.fwfh.dev/github_oauth_authorized`
     - Add variable `K_GITHUB_OAUTH_RETURN_TO_APP_URL=https://try.fwfh.dev`
     - Add variable `PORT=80`
-    - Add variable `REDIS_URL=redis://redis.railway.internal:6379`
     - Re-deploy
 
 # Frontend
