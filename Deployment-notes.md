@@ -41,7 +41,7 @@ github:
   name: try
   owner: flutter-widget-from-html
   push:
-    branch: ^(main|frontend/.*|release/.*)$
+    branch: ^(main|firebase-hosting/.*)$
 id: 4d39a907-f122-4288-b109-3084759b1f8e
 includeBuildLogs: INCLUDE_BUILD_LOGS_WITH_STATUS
 name: firebase-hosting
